@@ -178,3 +178,73 @@ if ('IntersectionObserver' in window) {
 
   document.querySelectorAll('.program, .about').forEach((section) => observer.observe(section));
 }
+
+const familyDialog = document.querySelector('#family-dialog');
+const familyTitle = familyDialog.querySelector('#family-title');
+const familyText = familyDialog.querySelector('#family-text');
+const familyCall = familyDialog.querySelector('#family-call');
+const chatReply = familyText.querySelector('#chat-reply');
+const replyChoices = familyText.querySelector('.family-choices');
+const restartText = familyText.querySelector('#restart-text');
+const callDisplay = familyCall.querySelector('.call-preview');
+const callStatus = familyCall.querySelector('#call-status');
+const callAction = familyCall.querySelector('#call-action');
+
+function resetTextDemo() {
+  chatReply.replaceChildren();
+  replyChoices.hidden = false;
+  restartText.hidden = true;
+}
+
+function setCallState(state) {
+  const states = {
+    ready: ['Select Call Alex to start a practice video call.', 'Call Alex'],
+    connected: ['Alex answered. Say hello! Select End call when you’re ready.', 'End call'],
+    ended: ['Call ended. You can practice again any time.', 'Call again']
+  };
+  callDisplay.dataset.callState = state;
+  [callStatus.textContent, callAction.textContent] = states[state];
+}
+
+if (typeof familyDialog.showModal === 'function') {
+  document.querySelectorAll('.family-launchers').forEach((launchers) => {
+    launchers.hidden = false;
+  });
+
+  document.querySelectorAll('[data-family-demo]').forEach((launcher) => {
+    launcher.addEventListener('click', () => {
+      const texting = launcher.dataset.familyDemo === 'text';
+      familyTitle.textContent = texting ? 'Text your grandchild' : 'Video call your grandchild';
+      familyText.hidden = !texting;
+      familyCall.hidden = texting;
+      resetTextDemo();
+      setCallState('ready');
+      familyDialog.showModal();
+    });
+  });
+}
+
+replyChoices.querySelectorAll('[data-reply]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const outgoing = document.createElement('p');
+    outgoing.className = 'chat-bubble chat-outgoing';
+    outgoing.textContent = 'You: ' + button.dataset.reply;
+    const incoming = document.createElement('p');
+    incoming.className = 'chat-bubble';
+    incoming.textContent = 'Alex: I’ll send one after school. Love you!';
+    chatReply.append(outgoing, incoming);
+    restartText.hidden = false;
+    restartText.focus();
+    replyChoices.hidden = true;
+  });
+});
+
+restartText.addEventListener('click', () => {
+  replyChoices.hidden = false;
+  replyChoices.querySelector('button').focus();
+  resetTextDemo();
+});
+
+callAction.addEventListener('click', () => {
+  setCallState(callDisplay.dataset.callState === 'connected' ? 'ended' : 'connected');
+});

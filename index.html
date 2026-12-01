@@ -88,6 +88,10 @@
           <h3>Stay connected</h3>
           <p>Make video calls, share pictures, and stay in touch through email or group chats.</p>
           <a href="#guide-call" data-guide>Practice a video call</a>
+          <div class="family-launchers" hidden>
+            <button type="button" data-family-demo="text" aria-haspopup="dialog">Try texting</button>
+            <button type="button" data-family-demo="call" aria-haspopup="dialog">Try a call</button>
+          </div>
         </article>
         <article class="topic">
           <span class="topic-icon" aria-hidden="true">✓</span>
@@ -203,6 +207,42 @@
         <button class="button" type="submit">Send message</button>
       </form>
     </section>
+    <dialog id="family-dialog" class="family-dialog" aria-labelledby="family-title">
+      <header class="family-header">
+        <div>
+          <p class="label">Family practice</p>
+          <h2 id="family-title"></h2>
+        </div>
+        <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      </header>
+
+      <section id="family-text" aria-label="Practice texting a grandchild" hidden>
+        <div class="chat-preview">
+          <div class="chat-person"><span class="family-avatar" aria-hidden="true">🧑🏽</span><strong>Alex · Your grandchild</strong></div>
+          <p class="chat-bubble">Hi! Want to see a photo from my school play?</p>
+          <div id="chat-reply" role="log" aria-label="New messages"></div>
+        </div>
+        <div class="family-controls">
+          <p>Choose a reply to send in this practice conversation.</p>
+          <div class="family-choices">
+            <button class="button secondary" type="button" data-reply="Yes, please!">Yes, please!</button>
+            <button class="button secondary" type="button" data-reply="I’d love to see it!">I’d love to see it!</button>
+          </div>
+          <button class="button secondary" type="button" id="restart-text" hidden>Start over</button>
+        </div>
+      </section>
+
+      <section id="family-call" aria-label="Practice a video call with a grandchild" hidden>
+        <div class="call-preview" data-call-state="ready">
+          <div class="call-person"><span aria-hidden="true">🧑🏽</span><strong>Alex</strong></div>
+          <div class="call-self"><span aria-hidden="true">👵🏼</span><span>You</span></div>
+        </div>
+        <div class="family-controls">
+          <p id="call-status" role="status">Select Call Alex to start a practice video call.</p>
+          <button class="button" type="button" id="call-action">Call Alex</button>
+        </div>
+      </section>
+    </dialog>
   </main>
   <footer>
     <div class="wrap footer-inner">
