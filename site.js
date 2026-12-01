@@ -131,3 +131,50 @@ sizeSlider.addEventListener('input', updateSampleSize);
 updateSampleSize();
 showScenario();
 practice.hidden = false;
+
+const pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const pointerSurfaces = document.querySelectorAll('.hero, .practice-motion, .topic');
+
+pointerSurfaces.forEach((surface) => {
+  const tilt = surface.classList.contains('practice-motion');
+  function resetMotion() {
+    ['--glow-x', '--glow-y', '--tilt-x', '--tilt-y'].forEach((property) => surface.style.removeProperty(property));
+  }
+
+  surface.addEventListener('pointermove', (event) => {
+    if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
+
+    const bounds = surface.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    surface.style.setProperty('--glow-x', `${x * 100}%`);
+    surface.style.setProperty('--glow-y', `${y * 100}%`);
+    if (tilt) {
+      surface.style.setProperty('--tilt-x', `${(0.5 - y) * 12}deg`);
+      surface.style.setProperty('--tilt-y', `${(x - 0.5) * 12}deg`);
+    }
+  });
+
+  surface.addEventListener('pointerleave', resetMotion);
+  pointerMotion.addEventListener('change', resetMotion);
+});
+
+quiz.addEventListener('animationend', () => quiz.classList.remove('practice-pulse'));
+nextMessage.addEventListener('click', () => {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    quiz.classList.add('practice-pulse');
+  }
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('motion-entered');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.program, .about').forEach((section) => observer.observe(section));
+}

@@ -35,36 +35,38 @@
             <a class="button secondary" href="#tutorials">Explore tech guides</a>
           </div>
         </div>
-        <section class="practice" id="practice" aria-labelledby="practice-heading" hidden>
-          <div class="practice-header">
-            <p class="label">Interactive practice</p>
-            <h2 id="practice-heading">Try it yourself</h2>
-            <div class="practice-switch" role="group" aria-label="Choose an activity">
-              <button type="button" data-activity="quiz" aria-pressed="true">Spot a scam</button>
-              <button type="button" data-activity="text" aria-pressed="false">Try larger text</button>
+        <div class="practice-motion">
+          <section class="practice" id="practice" aria-labelledby="practice-heading" hidden>
+            <div class="practice-header">
+              <p class="label">Interactive practice</p>
+              <h2 id="practice-heading">Try it yourself</h2>
+              <div class="practice-switch" role="group" aria-label="Choose an activity">
+                <button type="button" data-activity="quiz" aria-pressed="true">Spot a scam</button>
+                <button type="button" data-activity="text" aria-pressed="false">Try larger text</button>
+              </div>
             </div>
-          </div>
-          <div class="practice-screen" id="quiz-activity">
-            <div class="practice-progress">
-              <span id="quiz-step">Message 1 of 3</span>
-              <progress id="quiz-progress" aria-label="Messages answered" value="0" max="3"></progress>
+            <div class="practice-screen" id="quiz-activity">
+              <div class="practice-progress">
+                <span id="quiz-step">Message 1 of 3</span>
+                <progress id="quiz-progress" aria-label="Messages answered" value="0" max="3"></progress>
+              </div>
+              <h3 id="quiz-question" tabindex="-1">Would you trust this message?</h3>
+              <blockquote id="quiz-message"></blockquote>
+              <div class="quiz-actions">
+                <button type="button" data-answer="check">Verify it first</button>
+                <button type="button" data-answer="trust">It looks safe</button>
+              </div>
+              <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+              <button type="button" class="button" id="quiz-next" hidden>Next message</button>
             </div>
-            <h3 id="quiz-question" tabindex="-1">Would you trust this message?</h3>
-            <blockquote id="quiz-message"></blockquote>
-            <div class="quiz-actions">
-              <button type="button" data-answer="check">Verify it first</button>
-              <button type="button" data-answer="trust">It looks safe</button>
+            <div class="practice-screen text-activity" id="text-activity" hidden>
+              <label for="sample-size">Sample text size <output id="size-value" for="sample-size">100%</output></label>
+              <input id="sample-size" type="range" min="100" max="160" step="10" value="100" aria-valuetext="100 percent">
+              <p class="sample-message">Can we video call this Sunday? I'd love to see you!</p>
+              <a href="#guide-text" data-guide>Learn how to change your phone’s text size</a>
             </div>
-            <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
-            <button type="button" class="button" id="quiz-next" hidden>Next message</button>
-          </div>
-          <div class="practice-screen text-activity" id="text-activity" hidden>
-            <label for="sample-size">Sample text size <output id="size-value" for="sample-size">100%</output></label>
-            <input id="sample-size" type="range" min="100" max="160" step="10" value="100" aria-valuetext="100 percent">
-            <p class="sample-message">Can we video call this Sunday? I'd love to see you!</p>
-            <a href="#guide-text" data-guide>Learn how to change your phone’s text size</a>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </section>
 
