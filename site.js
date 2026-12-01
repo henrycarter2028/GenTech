@@ -46,3 +46,88 @@ document.querySelectorAll('[data-interest]').forEach((link) => {
     interest.value = link.dataset.interest;
   });
 });
+
+const practice = document.querySelector('#practice');
+const quiz = practice.querySelector('#quiz-activity');
+const textDemo = practice.querySelector('#text-activity');
+const activityButtons = [...practice.querySelectorAll('[data-activity]')];
+
+activityButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    activityButtons.forEach((choice) => {
+      choice.setAttribute('aria-pressed', String(choice === button));
+    });
+    quiz.hidden = button.dataset.activity !== 'quiz';
+    textDemo.hidden = button.dataset.activity !== 'text';
+  });
+});
+
+const scenarios = [
+  {
+    message: 'Your package is on hold. Pay $1.99 now to release it.',
+    answer: 'check',
+    tip: 'Open the carrier’s official website yourself and look up the tracking number from your order.'
+  },
+  {
+    message: 'Carmen: Thanks for dinner! Let’s get together again soon.',
+    answer: 'trust',
+    tip: 'If you recognize Carmen and the conversation, there is no urgent demand, link, or request for private information.'
+  },
+  {
+    message: 'Bank security: Reply with the six-digit code we just sent you to stop a transfer.',
+    answer: 'check',
+    tip: 'Keep the code private. If you’re concerned, call the number on the back of your bank card.'
+  }
+];
+
+const quizStep = quiz.querySelector('#quiz-step');
+const quizProgress = quiz.querySelector('#quiz-progress');
+const quizQuestion = quiz.querySelector('#quiz-question');
+const quizMessage = quiz.querySelector('#quiz-message');
+const quizFeedback = quiz.querySelector('#quiz-feedback');
+const nextMessage = quiz.querySelector('#quiz-next');
+const answerButtons = [...quiz.querySelectorAll('[data-answer]')];
+let scenarioIndex = 0;
+
+function showScenario() {
+  quizStep.textContent = `Message ${scenarioIndex + 1} of ${scenarios.length}`;
+  quizProgress.value = scenarioIndex;
+  quizMessage.textContent = scenarios[scenarioIndex].message;
+  quizFeedback.textContent = '';
+  answerButtons.forEach((button) => button.removeAttribute('aria-disabled'));
+}
+
+answerButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+
+    const scenario = scenarios[scenarioIndex];
+    const correct = button.dataset.answer === scenario.answer;
+    quizFeedback.textContent = `${correct ? 'Good call.' : 'Here’s what to look for.'} ${scenario.tip}`;
+    quizProgress.value = scenarioIndex + 1;
+    answerButtons.forEach((choice) => choice.setAttribute('aria-disabled', 'true'));
+    nextMessage.textContent = scenarioIndex === scenarios.length - 1 ? 'Start over' : 'Next message';
+    nextMessage.hidden = false;
+  });
+});
+
+nextMessage.addEventListener('click', () => {
+  scenarioIndex = (scenarioIndex + 1) % scenarios.length;
+  showScenario();
+  quizQuestion.focus({ preventScroll: true });
+  nextMessage.hidden = true;
+});
+
+const sizeSlider = textDemo.querySelector('#sample-size');
+const sizeLabel = textDemo.querySelector('#size-value');
+
+function updateSampleSize() {
+  sizeLabel.value = `${sizeSlider.value}%`;
+  sizeSlider.setAttribute('aria-valuetext', `${sizeSlider.value} percent`);
+  textDemo.style.setProperty('--sample-size', `${sizeSlider.value / 100}rem`);
+}
+
+sizeSlider.addEventListener('input', updateSampleSize);
+updateSampleSize();
+showScenario();
+practice.hidden = false;
