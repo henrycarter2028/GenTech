@@ -18,108 +18,136 @@
         <a href="#services">What we teach</a>
         <a href="#program">Our program</a>
         <a href="#tutorials">Tech guides</a>
-        <a href="#mission">About</a>
+        <a href="#activities">Practice</a><a href="#mission">About</a>
       </nav>
       <a class="button header-cta" href="#contact" data-interest="Scheduling a visit">Request a visit</a>
     </div>
   </header>
   <main id="content">
-    <section class="hero" id="home" aria-labelledby="hero-heading">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="label">Hands-on help for older adults</p>
-          <h1 id="hero-heading">Feel more at home with <em>technology.</em></h1>
-          <p class="intro">GenTech is a student-founded nonprofit helping older adults across the DMV use everyday technology with confidence.</p>
-          <div class="actions">
-            <a class="button" href="#contact" data-interest="Scheduling a visit">Request a visit</a>
-            <a class="button secondary" href="#tutorials">Explore tech guides</a>
+    <section class="hero" id="home" aria-labelledby="hero-heading" data-stage>
+      <div class="hero-art" aria-hidden="true">
+        <div class="signal signal-one"></div><div class="signal signal-two"></div>
+        <div class="hero-device">
+          <div class="device-camera"></div>
+          <div class="device-display">
+            <div class="device-top">Family video call <span>●</span></div>
+            <div class="device-person">🧑🏽</div>
+            <div class="device-self">👵🏼</div>
+            <div class="device-controls"><span>•••</span><span class="end-call">☎</span></div>
           </div>
         </div>
-        <div class="practice-motion">
-          <section class="practice" id="practice" aria-labelledby="practice-heading" hidden>
-            <div class="practice-header">
-              <p class="label">Interactive practice</p>
-              <h2 id="practice-heading">Try it yourself</h2>
-              <div class="practice-switch" role="group" aria-label="Choose an activity">
-                <button type="button" data-activity="quiz" aria-pressed="true">Spot a scam</button>
-                <button type="button" data-activity="text" aria-pressed="false">Try larger text</button>
-              </div>
-            </div>
-            <div class="practice-screen" id="quiz-activity">
-              <div class="practice-progress">
-                <span id="quiz-step">Message 1 of 3</span>
-                <progress id="quiz-progress" aria-label="Messages answered" value="0" max="3"></progress>
-              </div>
-              <h3 id="quiz-question" tabindex="-1">Would you trust this message?</h3>
-              <blockquote id="quiz-message"></blockquote>
-              <div class="quiz-actions">
-                <button type="button" data-answer="check">Verify it first</button>
-                <button type="button" data-answer="trust">It looks safe</button>
-              </div>
-              <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
-              <button type="button" class="button" id="quiz-next" hidden>Next message</button>
-            </div>
-            <div class="practice-screen text-activity" id="text-activity" hidden>
-              <label for="sample-size">Sample text size <output id="size-value" for="sample-size">100%</output></label>
-              <input id="sample-size" type="range" min="100" max="160" step="10" value="100" aria-valuetext="100 percent">
-              <p class="sample-message">Can we video call this Sunday? I'd love to see you!</p>
-              <a href="#guide-text" data-guide>Learn how to change your phone’s text size</a>
-            </div>
-          </section>
+        <div class="hero-message"><span aria-hidden="true">♡</span><div><strong>Alex</strong><p>Hi Grandma! Can we call Sunday?</p></div></div>
+      </div>
+      <div class="wrap hero-copy">
+        <p class="label">Hands-on help for older adults</p>
+        <h1 id="hero-heading">Feel more at home<br>with <em>technology.</em></h1>
+        <p class="intro">GenTech is a student-founded nonprofit helping older adults across the DMV use everyday technology with confidence.</p>
+        <div class="actions">
+          <a class="button" href="#contact" data-interest="Scheduling a visit">Request a visit</a>
+          <a class="button secondary" href="#tutorials">Explore tech guides</a>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" id="services" aria-labelledby="services-heading">
-      <div class="section-intro">
-        <p class="label">What we teach</p>
-        <h2 id="services-heading">Small skills for everyday life</h2>
-        <p>Start with something you’d like to do on your phone, tablet, or computer.</p>
-      </div>
-      <div class="topics">
-        <article class="topic">
-          <span class="topic-icon" aria-hidden="true">☎</span>
-          <h3>Phones &amp; tablets</h3>
-          <p>Adjust settings, manage contacts, download apps, and make text easier to read.</p>
-          <a href="#guide-text" data-guide>Make text larger</a>
-        </article>
-        <article class="topic">
-          <span class="topic-icon" aria-hidden="true">♡</span>
-          <h3>Stay connected</h3>
-          <p>Make video calls, share pictures, and stay in touch through email or group chats.</p>
-          <a href="#guide-call" data-guide>Practice a video call</a>
-          <div class="family-launchers" hidden>
-            <button type="button" data-family-demo="text" aria-haspopup="dialog">Try texting</button>
-            <button type="button" data-family-demo="call" aria-haspopup="dialog">Try a call</button>
-          </div>
-        </article>
-        <article class="topic">
-          <span class="topic-icon" aria-hidden="true">✓</span>
-          <h3>Online safety</h3>
-          <p>Spot suspicious messages, manage passwords, and use privacy settings.</p>
-          <a href="#guide-scam" data-guide>Spot a suspicious message</a>
-        </article>
-        <article class="topic">
-          <span class="topic-icon" aria-hidden="true">⌖</span>
-          <h3>Everyday tools</h3>
-          <p>Use maps, reminders, online forms, transportation apps, and telehealth tools.</p>
-          <a href="#guide-reminder" data-guide>Set a reminder</a>
-        </article>
+    <section class="mission-stage" id="mission" aria-labelledby="mission-heading" data-stage>
+      <div class="mission-sticky">
+        <div class="invitation" aria-hidden="true">
+          <span class="invitation-mark">G<span>T</span></span>
+          <span>GenTech community visit</span>
+          <strong>Bring your device.<br>Bring your questions.</strong>
+          <span>Phones · Tablets · Computers</span>
+        </div>
+        <div class="wrap mission-copy">
+          <p class="label">About GenTech</p>
+          <h2 id="mission-heading">Technology can help us stay independent and connected</h2>
+          <p>GenTech helps older adults use digital tools to keep in touch with people they care about, keep learning, and manage daily tasks on their own.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section program" id="program" aria-labelledby="program-heading">
-      <div class="wrap split">
-        <div>
+    <section class="approach" id="program" aria-labelledby="program-heading" data-stage>
+      <div class="wrap approach-inner">
+        <div class="approach-copy" data-reveal>
           <p class="label">The GenTech program</p>
           <h2 id="program-heading">Learn on your own device, at your own pace</h2>
           <p>We offer one-on-one help, small-group lessons, and open tech-support hours. Bring your questions and take home printed steps you can use to practice.</p>
           <a class="button light" href="#contact" data-interest="Scheduling a visit">Bring GenTech to your community</a>
         </div>
-        <ol class="program-steps" id="how">
-          <li><h3>Arrange a visit</h3><p>Senior residences, community centers, and families can contact us to plan a session.</p></li>
-          <li><h3>Pick your topics</h3><p>Tell us what participants want to learn so we can plan around their questions.</p></li>
-          <li><h3>Try it together</h3><p>Practice each step with a volunteer nearby to help.</p></li>
+        <div class="lesson-sheet" aria-hidden="true">
+          <p>GenTech take-home guide</p>
+          <strong>Make text larger</strong>
+          <span>Open Settings</span><span>Find Text Size</span><span>Move the slider</span>
+          <div class="sheet-slider"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillars" id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-intro" data-reveal>
+          <p class="label">What we teach</p>
+          <h2 id="services-heading">Small skills for everyday life</h2>
+          <p>Start with something you’d like to do on your phone, tablet, or computer.</p>
+        </div>
+        <div class="pillar-layout">
+          <div class="pillar-preview" aria-hidden="true">
+            <div class="pillar-screen">
+              <span id="pillar-icon">Aa</span>
+              <strong id="pillar-caption">Make text easier to read</strong>
+              <div class="pillar-screen-bar"></div>
+            </div>
+          </div>
+          <div class="pillar-list">
+            <details class="topic" name="skills" data-icon="Aa" data-caption="Make text easier to read" open>
+              <summary>Phones &amp; tablets</summary>
+              <p>Adjust settings, manage contacts, download apps, and make text easier to read.</p>
+              <a href="#guide-text" data-guide>Make text larger</a>
+            </details>
+            <details class="topic" name="skills" data-icon="♡" data-caption="Call someone you love">
+              <summary>Stay connected</summary>
+              <p>Make video calls, share pictures, and stay in touch through email or group chats.</p>
+              <a href="#guide-call" data-guide>Read the video call guide</a>
+            </details>
+            <details class="topic" name="skills" data-icon="✓" data-caption="Pause and check first">
+              <summary>Online safety</summary>
+              <p>Spot suspicious messages, manage passwords, and use privacy settings.</p>
+              <a href="#guide-scam" data-guide>Spot a suspicious message</a>
+            </details>
+            <details class="topic" name="skills" data-icon="◷" data-caption="Remember what matters">
+              <summary>Everyday tools</summary>
+              <p>Use maps, reminders, online forms, transportation apps, and telehealth tools.</p>
+              <a href="#guide-reminder" data-guide>Set a reminder</a>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-stage" id="host-visit" aria-labelledby="visit-heading" data-stage>
+      <div class="wrap visit-content">
+        <div data-reveal>
+          <p class="label">Host a visit</p>
+          <h2 id="visit-heading">A tech session built around your community</h2>
+          <a class="button secondary" href="#how">See how a visit works</a>
+        </div>
+        <div class="reminder-card" aria-hidden="true">
+          <span class="reminder-icon">◷</span>
+          <div><span>Community calendar</span><strong>GenTech visit</strong><p>Bring a device you’d like help with.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lifecycle" id="how" aria-labelledby="how-heading">
+      <div class="wrap split">
+        <div data-reveal>
+          <p class="label">How it works</p>
+          <h2 id="how-heading">From the first visit to practice at home</h2>
+        </div>
+        <ol class="program-steps">
+          <li data-reveal><h3>Arrange a visit</h3><p>Senior residences, community centers, and families can contact us to plan a session.</p></li>
+          <li data-reveal><h3>Pick your topics</h3><p>Tell us what participants want to learn so we can plan around their questions.</p></li>
+          <li data-reveal><h3>Try it together</h3><p>Practice each step with a volunteer nearby to help.</p></li>
+          <li data-reveal><h3>Keep practicing</h3><p>Use your take-home steps or open a tech guide to try again at your own pace.</p></li>
         </ol>
       </div>
     </section>
@@ -166,28 +194,81 @@
       </div>
     </section>
 
-    <section class="section about" id="mission" aria-labelledby="about-heading">
-      <div class="wrap split">
-        <div>
-          <p class="label">About GenTech</p>
-          <h2 id="about-heading">Technology can help us stay independent and connected</h2>
-          <p>GenTech helps older adults use digital tools to keep in touch with people they care about, keep learning, and manage daily tasks on their own.</p>
-        </div>
-        <div class="founders" id="founders">
-          <h3>Meet the founders</h3>
-          <div class="founder"><span aria-hidden="true">HC</span><div><strong>Henry Carter</strong><p>Co-founder</p></div></div>
-          <div class="founder"><span aria-hidden="true">AM</span><div><strong>Ajay Majmudar</strong><p>Co-founder</p></div></div>
+    <section class="section team" id="founders" aria-labelledby="founders-heading">
+      <div class="wrap">
+        <p class="label" data-reveal>Our team</p>
+        <h2 id="founders-heading" data-reveal>Meet the founders</h2>
+        <div class="founders">
+          <div class="founder" data-reveal><span aria-hidden="true">HC</span><div><h3>Henry Carter</h3><p>Co-founder</p></div></div>
+          <div class="founder" data-reveal><span aria-hidden="true">AM</span><div><h3>Ajay Majmudar</h3><p>Co-founder</p></div></div>
         </div>
       </div>
     </section>
 
-    <section class="section wrap split" id="contact" aria-labelledby="contact-heading">
+    <section class="section activities" id="activities" aria-labelledby="activities-heading">
+      <div class="wrap">
+        <p class="label" data-reveal>Practice lab</p>
+        <h2 id="activities-heading" data-reveal>Get comfortable before you try it for real</h2>
+        <div class="practice-grid">
+          <div class="family-tile" data-reveal>
+            <div class="family-art" aria-hidden="true"><span>👵🏼</span><span>♡</span><span>🧑🏽</span></div>
+            <h3>Keep in touch with family</h3>
+            <p>Try sending a message or making a practice video call with a grandchild.</p>
+            <div class="family-launchers" hidden>
+              <button type="button" data-family-demo="text" aria-haspopup="dialog">Try texting</button>
+              <button type="button" data-family-demo="call" aria-haspopup="dialog">Try a call</button>
+            </div>
+          </div>
+          <section class="practice" id="practice" aria-labelledby="practice-heading" hidden>
+            <div class="practice-header">
+              <p class="label">Interactive practice</p>
+              <h2 id="practice-heading">Try it yourself</h2>
+              <div class="practice-switch" role="group" aria-label="Choose an activity">
+                <button type="button" data-activity="quiz" aria-pressed="true">Spot a scam</button>
+                <button type="button" data-activity="text" aria-pressed="false">Try larger text</button>
+              </div>
+            </div>
+            <div class="practice-screen" id="quiz-activity">
+              <div class="practice-progress">
+                <span id="quiz-step">Message 1 of 3</span>
+                <progress id="quiz-progress" aria-label="Messages answered" value="0" max="3"></progress>
+              </div>
+              <h3 id="quiz-question" tabindex="-1">Would you trust this message?</h3>
+              <blockquote id="quiz-message"></blockquote>
+              <div class="quiz-actions">
+                <button type="button" data-answer="check">Verify it first</button>
+                <button type="button" data-answer="trust">It looks safe</button>
+              </div>
+              <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+              <button type="button" class="button" id="quiz-next" hidden>Next message</button>
+            </div>
+            <div class="practice-screen text-activity" id="text-activity" hidden>
+              <label for="sample-size">Sample text size <output id="size-value" for="sample-size">100%</output></label>
+              <input id="sample-size" type="range" min="100" max="160" step="10" value="100" aria-valuetext="100 percent">
+              <p class="sample-message">Can we video call this Sunday? I'd love to see you!</p>
+              <a href="#guide-text" data-guide>Learn how to change your phone’s text size</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section join" aria-labelledby="join-heading">
+      <div class="wrap join-content" data-reveal>
+        <div>
+          <p class="label">Get involved</p>
+          <h2 id="join-heading">Share what you know. Help someone stay connected.</h2>
+        </div>
+        <a class="button secondary" href="#contact-form" data-interest="Volunteering">Ask about volunteering</a>
+      </div>
+    </section>
+
+    <section class="section wrap split contact" id="contact" aria-labelledby="contact-heading">
       <div>
         <p class="label">Get in touch</p>
         <h2 id="contact-heading">Bring GenTech to your community</h2>
         <p>Plan a visit, ask about volunteering, or tell us what you’d like to learn.</p>
         <a class="email" href="mailto:gentechdmv@gmail.com">gentechdmv@gmail.com</a>
-        <p><a class="button secondary" href="#contact-form" data-interest="Volunteering">Ask about volunteering</a></p>
       </div>
       <form id="contact-form" action="https://formspree.io/f/xjgqlbwl" method="post">
         <div class="form-row">
@@ -207,6 +288,16 @@
         <button class="button" type="submit">Send message</button>
       </form>
     </section>
+
+    <section class="closing-stage" id="closing" aria-labelledby="closing-heading" data-stage>
+      <div class="closing-rings" aria-hidden="true"></div>
+      <div class="wrap closing-content">
+        <p class="label">GenTech</p>
+        <h2 id="closing-heading">A little practice can bring us closer.</h2>
+        <div class="closing-phone" aria-hidden="true"><span>🧑🏽</span><strong>Alex is calling</strong><span class="closing-answer">☎</span></div>
+      </div>
+    </section>
+
     <dialog id="family-dialog" class="family-dialog" aria-labelledby="family-title">
       <header class="family-header">
         <div>

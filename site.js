@@ -1,6 +1,6 @@
 const toggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-const compact = window.matchMedia('(max-width: 58rem)');
+const compact = window.matchMedia('(max-width: 64rem)');
 
 function showMenu(open) {
   toggle.setAttribute('aria-expanded', String(open));
@@ -132,52 +132,12 @@ updateSampleSize();
 showScenario();
 practice.hidden = false;
 
-const pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-const pointerSurfaces = document.querySelectorAll('.hero, .practice-motion, .topic');
-
-pointerSurfaces.forEach((surface) => {
-  const tilt = surface.classList.contains('practice-motion');
-  function resetMotion() {
-    ['--glow-x', '--glow-y', '--tilt-x', '--tilt-y'].forEach((property) => surface.style.removeProperty(property));
-  }
-
-  surface.addEventListener('pointermove', (event) => {
-    if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-
-    const bounds = surface.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-    surface.style.setProperty('--glow-x', `${x * 100}%`);
-    surface.style.setProperty('--glow-y', `${y * 100}%`);
-    if (tilt) {
-      surface.style.setProperty('--tilt-x', `${(0.5 - y) * 12}deg`);
-      surface.style.setProperty('--tilt-y', `${(x - 0.5) * 12}deg`);
-    }
-  });
-
-  surface.addEventListener('pointerleave', resetMotion);
-  pointerMotion.addEventListener('change', resetMotion);
-});
-
 quiz.addEventListener('animationend', () => quiz.classList.remove('practice-pulse'));
 nextMessage.addEventListener('click', () => {
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     quiz.classList.add('practice-pulse');
   }
 });
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('motion-entered');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-
-  document.querySelectorAll('.program, .about').forEach((section) => observer.observe(section));
-}
 
 const familyDialog = document.querySelector('#family-dialog');
 const familyTitle = familyDialog.querySelector('#family-title');
@@ -248,3 +208,101 @@ restartText.addEventListener('click', () => {
 callAction.addEventListener('click', () => {
   setCallState(callDisplay.dataset.callState === 'connected' ? 'ended' : 'connected');
 });
+
+const pillarIcon = document.querySelector('#pillar-icon');
+const pillarCaption = document.querySelector('#pillar-caption');
+const pillarScreen = pillarIcon.closest('.pillar-screen');
+
+document.querySelectorAll('.pillar-list details').forEach((topic) => {
+  topic.addEventListener('toggle', () => {
+    if (!topic.open) return;
+    pillarIcon.textContent = topic.dataset.icon;
+    pillarCaption.textContent = topic.dataset.caption;
+    pillarScreen.classList.remove('updated');
+    requestAnimationFrame(() => pillarScreen.classList.add('updated'));
+  });
+});
+
+const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const stages = [...document.querySelectorAll('[data-stage]')];
+const hero = document.querySelector('.hero');
+const clamp = (value) => Math.min(1, Math.max(0, value));
+
+let motionFrame = 0;
+let pointerPosition = null;
+
+function renderMotion() {
+  motionFrame = 0;
+  if (!motion.matches) return;
+
+  const height = window.innerHeight;
+  stages.forEach((stage) => {
+    const bounds = stage.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > height) return;
+
+    const entry = clamp((height - bounds.top) / (height + Math.min(bounds.height, height)));
+    switch (stage.id) {
+      case 'home': {
+        const exit = clamp(-bounds.top / bounds.height);
+        const x = pointerPosition ? clamp((pointerPosition.x - bounds.left) / bounds.width) - 0.5 : 0;
+        const y = pointerPosition ? clamp((pointerPosition.y - bounds.top) / bounds.height) - 0.5 : 0;
+        stage.style.setProperty('--hero-shift', `${exit * 110}px`);
+        stage.style.setProperty('--pointer-x', `${x * 48}px`);
+        stage.style.setProperty('--pointer-y', `${y * 38}px`);
+        stage.style.setProperty('--pointer-turn', `${x * 12}deg`);
+        break;
+      }
+      case 'mission': {
+        const progress = clamp(-bounds.top / Math.max(1, bounds.height - height));
+        stage.style.setProperty('--mission-shift', `${(1 - entry) * 230 - progress * 100}px`);
+        stage.style.setProperty('--mission-turn', `${entry * -12 - progress * 7}deg`);
+        break;
+      }
+      case 'program':
+        stage.style.setProperty('--lesson-shift', `${(0.5 - entry) * 200}px`);
+        stage.style.setProperty('--lesson-turn', `${(0.5 - entry) * 30}deg`);
+        break;
+      case 'host-visit':
+        stage.style.setProperty('--visit-shift', `${(0.5 - entry) * 175}px`);
+        stage.style.setProperty('--visit-turn', `${(0.5 - entry) * 22}deg`);
+        break;
+      case 'closing':
+        stage.style.setProperty('--closing-shift', `${Math.max(0, 0.56 - entry) * 450}px`);
+        stage.style.setProperty('--closing-light', String(Math.min(1, entry * 1.8)));
+        break;
+    }
+  });
+}
+
+function scheduleMotion() {
+  if (motion.matches && !motionFrame) motionFrame = requestAnimationFrame(renderMotion);
+}
+
+hero.addEventListener('pointermove', (event) => {
+  if (!motion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+  pointerPosition = { x: event.clientX, y: event.clientY };
+  scheduleMotion();
+});
+function resetPointer() {
+  pointerPosition = null;
+  scheduleMotion();
+}
+hero.addEventListener('pointerleave', resetPointer);
+finePointer.addEventListener('change', resetPointer);
+motion.addEventListener('change', resetPointer);
+window.addEventListener('scroll', scheduleMotion, { passive: true });
+window.addEventListener('resize', scheduleMotion);
+scheduleMotion();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.16 });
+  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+}
